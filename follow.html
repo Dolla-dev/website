@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>instagram follow</title>
+    <link rel="icon" href="images\1933108.png" type="image/x-icon">
+    <link rel="stylesheet" href="follow.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="side-bar">
+      <div class="For-You"><img src="sidebar-icons\home.png"><a href="for-you.html">For You</a></div>
+      <div class="Explore">Explore</div>
+      <div class="Friends"><img src="sidebar-icons\332-3327400_gillespie-fuels-propane-friend-icon-png-white.png"> Friends</div>
+      <div class="Import">Import</div>
+      <div class="Activity">Activity</div>
+      <div class="Messages">Messages</div>
+      <div class="Live">Live</div>
+      <div class="Profile">Profile</div>
+      <div class="More">More...</div>
+    </div>
+    <div class="flex-box">
+      <div>
+        <button class="home-button"><a href="follow.html">Home</a></button>
+      </div>
+      <div class="search-flex-box">
+        <input class="input-text" type="text" placeholder="Search Username">
+        <img class="vertical-bar" src="icons\1729056-200.png">
+        <button class="search-button"><img class="search-img" src="icons\search.svg"></button>
+      </div>
+      <div>
+        <button class="download-button">Download</button>
+      </div>
+    </div>
+    <div class="js-profilesContainer"></div>
+  </body>
+  <script>
+    const profiles = [{
+      image: 'images/50ee3c80-a3f2-4f19-b68d-d05993f82280.jpg',
+      name: 'wolfy',
+      bio: 'woo',
+      status: '3 mutual friends',
+    }, {
+      image: 'images/kitty-cat-kitten-pet-45201.jpeg',
+      name: 'kitty',
+      bio: 'the cat',
+      status: '4 mutual friends',
+    }, {
+      image: 'images/1d981ccfd79c0b0c1c74dfc85baad687.jpg',
+      name: 'broly',
+      bio: 'saiyan warrior',
+      status: '2 mutual friends',
+    }];
+
+    let profileshtml = '';
+
+    profiles.forEach((profile) => {
+      profileshtml += `
+      <div class="profile-flex-box">
+        <div class="profile-image">
+          <img class="cat-img" src="${profile.image}">
+        </div>
+        <div class="profile-infos">
+          <p class="name">${profile.name}</p>
+          <p class="bio">${profile.bio}</p>
+          <p class="status">${profile.status}</p>
+        </div>
+        <div class="follow">
+          <button class="follow-button">Follow</button>
+          <div class="js-message-container"></div>
+        </div>
+      </div>
+      `;
+    });
+    
+    profilesContainer = document.querySelector('.js-profilesContainer');
+    profilesContainer.innerHTML = profileshtml;
+
+    const followButtons = document.querySelectorAll('.follow-button');
+    const messageContainers = document.querySelectorAll('.js-message-container');
+
+    const followedEvent = (Button, index) => {
+        if (Button.innerText === "Follow") {
+        Button.innerHTML = 'Followed';
+        Button.style.backgroundColor = 'gray';
+        let html = '<button class="js-message">Message</button> <button class="more-button"><img class="more-image" src="icons/three-horizontal-dots-icon-6.jpg"></button>';
+        messageContainers[index].innerHTML = html;
+      } else {
+        Button.innerHTML = 'Follow';
+        Button.style.backgroundColor = 'aqua';
+        messageContainers[index].innerHTML = '';
+      }
+    }
+
+    followButtons.forEach((Button, index) => {
+      Button.addEventListener('click', () => followedEvent(Button, index));
+    });
+  </script>
+</html>
